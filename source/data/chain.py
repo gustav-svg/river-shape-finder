@@ -1,6 +1,6 @@
 import sys,glob,numpy as np,pyarrow.parquet as pq,pyarrow as pa,pyarrow.compute as pc,shapely,time,collections
 files=sorted(glob.glob(sys.argv[1])); out=sys.argv[2]; DS=60.
-sys.path.insert(0,'.'); from lib import *
+sys.path.insert(0,'/home/user'); from lib import *
 X=[];O=[0];names=[];tot=0;seen=set()
 for f in files:
     t=pq.read_table(f,columns=['id','name','en','sub','gt','g']); t=t.filter(pc.and_(pc.equal(t['sub'],'river'),pc.is_in(t['gt'],pa.array([2,5],pa.int8()))))

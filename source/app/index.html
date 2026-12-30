@@ -20,6 +20,7 @@ canvas{display:block;width:100%;height:100%}
 .drop{outline:3px dashed var(--water);outline-offset:-10px}
 .hint{position:absolute;left:16px;top:12px;margin:0;color:var(--soft);pointer-events:none;font-size:15px}
 #north,.credit{color:#fff;filter:drop-shadow(0 0 2px #000)}.credit{position:absolute;right:10px;bottom:6px;font-size:13px;pointer-events:none}
+#text{font:500 16px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--land);border:1px solid var(--soft);border-radius:6px;min-height:44px;padding:0 12px;width:9.5em}form.row{margin-top:12px}
 #north{position:absolute;right:14px;top:12px;width:34px;height:34px;pointer-events:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 button,.btn,select{font:500 16px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
@@ -31,37 +32,39 @@ select{background:var(--bg)}label{display:inline-flex;align-items:center;gap:8px
 .shapes button{padding:4px;width:52px;justify-content:center}.shapes svg{width:36px;height:30px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .name{font:italic 600 28px/1.15 "Source Serif 4",Georgia,serif;margin:14px 0 2px;overflow-wrap:anywhere}
 #facts{margin:0;color:var(--soft)}
-#grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px 14px}
-#grid button{display:block;width:100%;padding:0;border:0;text-align:start;font-weight:400}#grid button:hover{background:none}
-#grid .pane{margin-bottom:8px}#grid [aria-pressed=true]{background:none;color:var(--ink)}#grid [aria-pressed=true] .pane{box-shadow:0 0 0 3px var(--ink)}
-#grid i{display:block;font:italic 600 18px/1.2 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere}#grid small{font-size:14px;color:var(--soft)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px 14px}
+.grid button{display:block;width:100%;padding:0;border:0;text-align:start;font-weight:400}.grid button:hover{background:none}
+.grid .pane{margin-bottom:8px}.grid [aria-pressed=true]{background:none;color:var(--ink)}.grid [aria-pressed=true] .pane{box-shadow:0 0 0 3px var(--ink)}
+.grid i{display:block;font:italic 600 18px/1.2 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere}.grid small{font-size:14px;color:var(--soft)}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px;max-width:none}footer p{max-width:75ch;margin:0 0 8px}a{color:inherit}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
 <header><h1>River shape finder</h1><p id="status" role="status">Loading the world’s rivers…</p></header>
 <div class="pair">
 <section aria-label="Your line">
- <div class="pane" id="drop"><canvas id="pad" aria-label="Drawing area. Draw one line; the search starts when you lift the pen."></canvas><p class="hint">Draw a line, or drop an SVG here</p></div>
- <div class="row"><label class="btn main" for="file" style="color:var(--on)">Upload SVG</label><input type="file" id="file" accept=".svg,image/svg+xml"><button id="undo">Undo</button><button id="clear">Clear</button>
- <label for="which" id="whichl" hidden>Line <select id="which"></select></label></div>
+ <div class="pane" id="drop"><canvas id="pad" aria-label="Drawing area. Draw a line. The search starts when you lift the pen."></canvas><p class="hint">Draw a line, or drop an SVG here</p></div>
+ <div class="row"><button id="mone" aria-pressed="true">One line</button><button id="mmany" aria-pressed="false">Several lines</button><button id="undo">Undo</button><button id="clear">Clear</button></div>
+ <form class="row" id="word"><label class="btn main" for="file" style="color:var(--on)">Upload SVG</label><input type="file" id="file" accept=".svg,image/svg+xml"><input id="text" maxlength="12" placeholder="Or type a word" aria-label="A word to write in rivers" autocomplete="off"><button>Write it</button></form>
  <div class="row shapes" id="shapes" aria-label="Example shapes"></div>
+ <div class="row"><button id="clear_" aria-pressed="true">Clear water first</button><button id="small" aria-pressed="true">Small streams</button></div>
  <div class="row"><label for="thin">View <select id="thin"><option value="45">Close-up</option><option value="120">Medium</option><option value="420">Any distance</option></select></label>
  <label for="turn">Direction <select id="turn"><option value="180">Any rotation</option><option value="12">Same way up as drawn</option></select></label>
- <label for="size">River length <select id="size"><option value="0.5-3000">Any</option><option value="0.5-2">Up to 2 km</option><option value="2-5">2 to 5 km</option><option value="5-20">5 to 20 km</option><option value="20-3000">Over 20 km</option></select></label></div>
+ <label for="size">River length <select id="size"><option value="0.25-3000">Any</option><option value="0.25-2">Up to 2 km</option><option value="2-5">2 to 5 km</option><option value="5-20">5 to 20 km</option><option value="20-3000">Over 20 km</option></select></label></div>
 </section>
 <section aria-label="Selected match">
  <div class="pane"><canvas id="big" role="img" aria-label="The selected river stretch with your line on top"></canvas><svg id="north" viewBox="-17 -17 34 34" aria-hidden="true"><g fill="currentColor" id="needle"><path d="M0-15 5-3H-5z"/><text y="11" text-anchor="middle" font-size="14" font-weight="600">N</text></g></svg><span class="credit">Powered by Esri. Vantor, Earthstar Geographics</span></div>
- <div class="row"><button id="tline" aria-pressed="true">Your line</button><button id="twater" aria-pressed="false">Trace water</button><button id="tnorth" aria-pressed="false">North up</button></div>
+ <div class="row"><button id="tline" aria-pressed="true">Your line</button><button id="twater" aria-pressed="false">Trace water</button><button id="tnorth" aria-pressed="false">North up</button><button id="twhole" aria-pressed="true" hidden>Whole drawing</button></div>
+ <div class="row" id="linesrow" hidden><label for="which">Choosing the river for <select id="which"></select></label></div>
  <p class="name" id="name">&nbsp;</p><p id="facts">&nbsp;</p>
- <div class="row"><a class="btn main" id="sat" target="_blank" rel="noopener" hidden>Open in Google Maps</a><button id="photo" hidden>Save photo</button><button id="save" hidden>Save SVG</button></div>
+ <div class="row"><a class="btn main" id="sat" target="_blank" rel="noopener" hidden>Open in Google Maps</a><button id="keep" aria-pressed="false" hidden>Keep</button><button id="photo" hidden>Save photo</button><button id="save" hidden>Save SVG</button><button id="share">Copy link</button></div>
 </section></div>
-<h2 id="more">Closest matches</h2><ol id="grid"></ol>
+<h2 id="more">Closest matches</h2><ol id="grid" class="grid"></ol>
+<section id="keptbox" hidden><h2>Kept matches</h2><ol id="kept" class="grid"></ol></section>
 <footer><p>The gap is the average distance between your line and the middle of the water seen in the photo, as a share of your line’s overall size. The order also counts missed bends, corners and wave heights. Rivers that are hard to see in the photo, because they are dry, overgrown or the same colour as the land, are moved down the list. The photos load from Esri, so this page needs an internet connection.</p><p id="src">River data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via Overture Maps Foundation, December 2026 release. Satellite photos: Esri, Vantor, Earthstar Geographics and the GIS User Community.</p></footer>
 </main>
 <!--CONFIG-->
 <script type="text/plain" id="worker">/*WORKER*/</script>
-<script type="text/plain" id="rivers">/*RIVERS*/</script>
 <script>
 {
 const $ = i => document.getElementById(i), css = v => { const s = document.createElement('i'); s.style.color = `var(${v})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c };
@@ -74,29 +77,56 @@ const SHAPES = [
   ['Letter W', [[80, 150], [190, 440], [300, 200], [410, 440], [520, 150]]],
   ['Spiral', range(110, t => { const a = t * 3.4 * Math.PI, r = 40 + 200 * t; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)] })],
   ['Waves', range(110, t => [60 + 480 * t, 300 - 75 * Math.sin(t * 7 * Math.PI)])]];
-let line = SHAPES[0][1], past = [], paths = [], hits = [], sel = 0, show = { tline: true, twater: false, tnorth: false };
-let pool = [], ready = 0, meta, job = 0, busy = false, again = false, got = [];
+// A plain alphabet of lines a river could follow. Units: letter height 1; each entry is [width, stroke, stroke, ...]
+const seg = (...p) => p, cv = (cx, cy, rx, ry, a, b, n = 24) => range(n, t => { const q = (a + (b - a) * t) * Math.PI / 180; return [cx + rx * Math.cos(q), cy + ry * Math.sin(q)] });
+const ABC = {
+  A: [.8, seg([0, 1], [.4, 0], [.8, 1]), seg([.17, .62], [.63, .62])], B: [.6, seg([0, 0], [0, 1]), [...cv(.12, .25, .42, .25, -90, 90), ...cv(.12, .75, .48, .25, -90, 90)]], C: [.75, cv(.45, .5, .45, .5, -45, -315, 40)],
+  D: [.7, seg([0, 0], [0, 1]), cv(.1, .5, .6, .5, -90, 90, 30)], E: [.6, seg([.6, 0], [0, 0], [0, 1], [.6, 1]), seg([.1, .5], [.5, .5])], F: [.58, seg([.58, 0], [0, 0], [0, 1]), seg([.1, .48], [.48, .48])],
+  G: [.8, [...cv(.45, .5, .45, .5, -45, -360, 40), [.5, .52]]], H: [.7, seg([0, 0], [0, 1]), seg([.7, 0], [.7, 1]), seg([.1, .5], [.6, .5])], I: [.12, seg([.06, 0], [.06, 1])], J: [.5, [[.5, 0], ...cv(.25, .72, .25, .28, 0, 160, 20)]],
+  K: [.65, seg([0, 0], [0, 1]), seg([.62, 0], [.1, .5], [.65, 1])], L: [.55, seg([0, 0], [0, 1], [.55, 1])], M: [.95, seg([0, 1], [.14, 0], [.47, .75], [.81, 0], [.95, 1])], N: [.72, seg([0, 1], [0, 0], [.72, 1], [.72, 0])], O: [.9, cv(.45, .5, .45, .5, -80, 260, 48)],
+  P: [.6, seg([0, 0], [0, 1]), cv(.1, .28, .48, .28, -90, 90)], Q: [.95, cv(.45, .5, .45, .5, -80, 260, 48), seg([.55, .68], [.95, 1.05])], R: [.65, seg([0, 0], [0, 1]), [...cv(.1, .27, .46, .27, -90, 90), [.62, 1]]],
+  S: [.65, [...cv(.33, .25, .3, .25, -25, -270, 26), ...cv(.33, .75, .32, .25, -90, 155, 26)]], T: [.75, seg([0, 0], [.75, 0]), seg([.375, .08], [.375, 1])], U: [.72, [[0, 0], ...cv(.36, .66, .36, .34, 180, 0, 26), [.72, 0]]], V: [.75, seg([0, 0], [.375, 1], [.75, 0])],
+  W: [1.05, seg([0, 0], [.26, 1], [.525, .3], [.79, 1], [1.05, 0])], X: [.72, seg([0, 0], [.72, 1]), seg([.72, 0], [0, 1])], Y: [.75, seg([0, 0], [.375, .5], [.75, 0]), seg([.375, .56], [.375, 1])], Z: [.7, seg([0, 0], [.7, 0], [0, 1], [.7, 1])]
+};
+function spell(t) { let x = 0; const out = []; for (const c of t.toUpperCase().normalize('NFD').replace(/[^A-Z ]/g, '')) { if (c === ' ') { x += .5; continue } const [w, ...st] = ABC[c]; for (const p of st) out.push(p.map(([a, b]) => [x + a, b])); x += w + .28 } return out }
+
+// Every line of the drawing has its own matches. line, hits and sel always belong to the line being worked on.
+let set = [{ line: SHAPES[0][1], hits: [], sel: 0 }], cur = 0, line = set[0].line, hits = [], sel = 0, several = false, kept = null, past = [], saved = [], show = { tline: true, twater: false, tnorth: false, twhole: true, clear: true, small: true };
+let pool = [], ready = 0, readyStreams = 0, job = 0, asking = null, seenAll = 0;
+const stash = () => { set[cur] = { ...set[cur], line, hits, sel } }, use = i => { stash(); cur = Math.max(0, Math.min(set.length - 1, i)); ({ line, hits, sel } = set[cur]); kept = null }, shown = () => kept || hits[sel];
+function setAll(lines, keepPast) { if (!keepPast) { stash(); past.push({ lines: set.map(e => e.line).filter(l => l.length > 1), several }) } const old = set.filter(e => e.hits.length); set = lines.length ? lines.map(l => old.find(e => e.line === l) || { line: l, hits: [], sel: 0 }) : [{ line: [], hits: [], sel: 0 }]; cur = set.length - 1; ({ line, hits, sel } = set[cur]); kept = null; drawPad(); search() }
 
 // ---- drawing
 function fitCanvas(c) { const r = c.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); return [g, w, d] }
 function stroke(g, p, col, w) { if (p.length < 2) return; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke() }
-function drawPad() { const [g, w, d] = fitCanvas($('pad')); stroke(g, line.map(([x, y]) => [x * w / BOX, y * w / BOX]), css('--ink'), 3 * d); $('undo').disabled = !past.length; $('clear').disabled = !line.length }
+function drawPad() {
+  const [g, w, d] = fitCanvas($('pad')), at = ([x, y]) => [x * w / BOX, y * w / BOX], k = set.length > 6 ? 2 : 3;
+  set.forEach((e, i) => { if (i !== cur) stroke(g, e.line.map(at), css('--soft'), k * d) }); stroke(g, line.map(at), css('--ink'), (k + (set.length > 1 ? 1 : 0)) * d);
+  $('undo').disabled = !past.length; $('clear').disabled = !line.length;
+}
 const bounds = p => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of p) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y) } return [a, b, c, d] };
 const len = p => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
-function setLine(p, keep) { if (!keep) past.push(line); line = p; drawPad(); search() }
+const lines = () => { stash(); return set.map(e => e.line).filter(l => l.length > 1) };
 function tidy(p) { // take the hand shake out of a freehand line
   if (p.length < 4) return p; const n = 120, s = [0]; p.forEach((q, i) => i && s.push(s[i - 1] + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1])));
   let j = 0; const e = range(n, t => { const l = t * s[s.length - 1]; while (j < p.length - 2 && s[j + 1] < l) j++; const f = (l - s[j]) / (s[j + 1] - s[j] || 1); return [0, 1].map(k => p[j][k] + f * (p[j + 1][k] - p[j][k])) });
   return e.map((_, i) => { const h = Math.min(3, i, n - 1 - i); return [0, 1].map(k => { let v = 0; for (let q = -h; q <= h; q++) v += e[i + q][k]; return v / (2 * h + 1) }) });
 }
 { let on = false, before; const pad = $('pad'), at = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * BOX / r.width, (e.clientY - r.top) * BOX / r.height] };
-  pad.onpointerdown = e => { if (e.button) return; e.preventDefault(); pad.setPointerCapture(e.pointerId); on = true; before = line; line = [at(e)]; drawPad() };
+  pad.onpointerdown = e => { if (e.button) return; e.preventDefault(); pad.setPointerCapture(e.pointerId); on = true; stash(); before = lines(); if (several && line.length > 1) { set.push({ line: [], hits: [], sel: 0 }); cur = set.length - 1 } line = [at(e)]; drawPad() };
   pad.onpointermove = e => { if (!on) return; for (const q of (e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e])) { const p = at(q), l = line[line.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 2) line.push(p) } drawPad() };
-  pad.onpointerup = pad.onpointercancel = () => { if (!on) return; on = false; if (len(line) < 40) { line = before; drawPad(); return } past.push(before); setPaths([]); setLine(tidy(line), true) } }
-$('undo').onclick = () => { if (past.length) { setPaths([]); setLine(past.pop(), true) } };
-$('clear').onclick = () => { setPaths([]); setLine([]) };
-$('shapes').innerHTML = SHAPES.map(([n, p], i) => `<button data-i="${i}" aria-label="${n}" title="${n}"><svg viewBox="40 100 520 420" stroke-width="30"><polyline style="stroke-width:28" points="${p.map(q => q.map(Math.round)).join(' ')}"/></svg></button>`).join('');
-$('shapes').onclick = e => { const b = e.target.closest('button'); if (b) { setPaths([]); setLine(SHAPES[b.dataset.i][1]) } };
+  pad.onpointerup = pad.onpointercancel = () => { if (!on) return; on = false; const p = line, old = before;
+    if (len(p) < 25) { // a tap picks the nearest line
+      if (set.length > 1 && set[cur].line.length < 2) set.pop(); let best = Math.min(cur, set.length - 1), m = 40; set.forEach((e, i) => { for (const q of e.line) { const z = Math.hypot(q[0] - p[0][0], q[1] - p[0][1]); if (z < m) { m = z; best = i } } }); cur = best; ({ line, hits, sel } = set[cur]); drawPad(); show_(sel); return }
+    past.push({ lines: old, several }); set = set.filter(e => old.includes(e.line)); setAll(several ? [...old, tidy(p)] : [tidy(p)], true) } }
+function mode(m) { several = m; $('mone').setAttribute('aria-pressed', !m); $('mmany').setAttribute('aria-pressed', m) }
+$('mone').onclick = () => { if (!several) return; const l = line; mode(false); if (set.length > 1) setAll([l]); else show_(sel) };
+$('mmany').onclick = () => { mode(true); show_(sel) };
+$('undo').onclick = () => { const p = past.pop(); if (p) { mode(p.several); setAll(p.lines, true) } };
+$('clear').onclick = () => setAll([]);
+$('word').onsubmit = e => { e.preventDefault(); const p = spell($('text').value); if (!p.length) return; stash(); past.push({ lines: lines(), several }); mode(p.length > 1); setAll(fitAll(p), true) };
+$('shapes').innerHTML = SHAPES.map(([n, p], i) => `<button data-i="${i}" aria-label="${n}" title="${n}"><svg viewBox="40 100 520 420"><polyline style="stroke-width:28" points="${p.map(q => q.map(Math.round)).join(' ')}"/></svg></button>`).join('');
+$('shapes').onclick = e => { const b = e.target.closest('button'); if (b) { const p = { lines: lines(), several }; past.push(p); mode(false); setAll([SHAPES[b.dataset.i][1]], true) } };
 
 // ---- SVG in. Only outlines are read; nothing from the file is placed on the page.
 function readSvg(text) {
@@ -116,10 +146,11 @@ function readSvg(text) {
   }
   host.remove(); return out.filter(p => p.length > 2 && len(p) > 0).sort((a, b) => len(b) - len(a)).slice(0, 30);
 }
-function fit(p) { const [a, b, c, d] = bounds(p), s = 460 / Math.max(c - a, d - b, 1e-9); return p.map(([x, y]) => [300 + (x - (a + c) / 2) * s, 300 + (y - (b + d) / 2) * s]) }
-function setPaths(p) { paths = p; $('whichl').hidden = p.length < 2; $('which').innerHTML = p.map((q, i) => `<option value="${i}">${i ? i + 1 : '1 (longest)'}</option>`).join('') }
-function useSvg(t) { const p = readSvg(t); if (!p.length) { $('status').textContent = 'No line found in that file. It needs an SVG with at least one path.'; return } setPaths(p); setLine(fit(p[0])) }
-$('which').onchange = e => setLine(fit(paths[e.target.value]));
+function fitAll(ps) { const [a, b, c, d] = bounds(ps.flat()), s = 500 / Math.max(c - a, d - b, 1e-9); return ps.map(p => p.map(([x, y]) => [300 + (x - (a + c) / 2) * s, 300 + (y - (b + d) / 2) * s])) }
+function useSvg(t) {
+  let p = readSvg(t); if (!p.length) { $('status').textContent = 'No line found in that file. It needs an SVG with at least one path.'; return }
+  p = p.filter(q => len(q) > .06 * len(p[0])).slice(0, 24); stash(); past.push({ lines: lines(), several }); mode(p.length > 1); setAll(fitAll(p), true);
+}
 $('file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) useSvg(await f.text()) };
 $('file').onfocus = () => $('drop').classList.add('drop'); $('file').onblur = () => $('drop').classList.remove('drop');
 addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('drop') }); addEventListener('dragleave', () => $('drop').classList.remove('drop'));
@@ -127,32 +158,51 @@ addEventListener('drop', async e => { e.preventDefault(); $('drop').classList.re
 addEventListener('paste', e => { const t = e.clipboardData.getData('text'); if (/<svg|<path|^\s*[Mm][\s\d.-]/.test(t)) useSvg(t) });
 
 // ---- search
-function search() {
-  try { localStorage.setItem('line', JSON.stringify(line)) } catch (e) { }
-  if (line.length < 2) { job++; busy = again = false; hits = []; show_(); $('status').textContent = meta ? 'Draw a line to search.' : $('status').textContent; return }
-  if (!meta || ready < pool.length) return; if (busy) { again = true; return }
-  busy = true; again = false; got = []; job++; $('status').textContent = 'Searching…';
-  const [lo, hi] = $('size').value.split('-').map(Number), m = { t: 'search', id: job, q: { x: line.map(p => p[0]), y: line.map(p => -p[1]) }, opt: { turn: +$('turn').value, min: lo, max: hi, thin: +$('thin').value, top: 48 } };
-  pool.forEach(w => w.postMessage(m));
+const options = () => { const [min, max] = $('size').value.split('-').map(Number); return { turn: +$('turn').value, min, max, thin: +$('thin').value, streams: show.small && readyStreams === pool.length, top: 60 } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
+// In a drawing of several lines, look for rivers that will all come out about equally wide
+function goal() { if (!several || set.length < 2) return 0; const size = set.map(e => { const [a, b, c, d] = bounds(e.line); return Math.max(c - a, d - b) }).sort((a, b) => a - b); return .11 * size[Math.floor(size.length * .6)] * 45 / +$('thin').value }
+function widths(l) { const g = goal(), r = g && len(l) / g; return g ? { thick: r / 1.6, thin: r * 1.9 } : { thick: 9, thin: +$('thin').value } }
+async function ask(l, opt) { // one line, all workers
+  opt = { ...opt, ...widths(l) };
+  const got = await new Promise(ok => { asking = { id: ++askNo, got: [], ok }; pool.forEach(w => w.postMessage({ t: 'search', id: asking.id, q: { x: l.map(p => p[0]), y: l.map(p => -p[1]) }, opt })) });
+  seenAll += got.reduce((s, g) => s + g.seen, 0); const all = got.flatMap(g => g.hits).sort((a, b) => a.score - b.score), list = [];
+  for (const h of all) { if (list.some(k => Math.hypot(k.mx - h.mx, k.my - h.my) < .3 * k.len)) continue; h.ln = l; h.goal = goal(); h.q = asking.id; list.push(h); if (list.length === 90) break } return list;
 }
+let turnstile = Promise.resolve();
+async function search() {
+  const id = ++job; stash(); store('lines', { several, l: lines().map(short) }); if (!lines().length) { hits = []; stash(); show_(); if (ready && ready === pool.length) $('status').textContent = 'Draw a line to search.'; return }
+  show_(sel); if (!ready || ready < pool.length) return;
+  let ahead = null; const before = turnstile; let free; turnstile = new Promise(r => free = r); await before; if (id !== job) { free(); return }
+  try {
+    const opt = options(), key = JSON.stringify(opt); seenAll = 0; let traced = 0; const many = set.length > 1, order = [...set.keys()].sort((a, b) => (b === cur) - (a === cur));
+    for (const i of order) {
+      const e = set[i]; if (e.key === key && e.hits.length) continue; const label = many ? `Line ${i + 1} of ${set.length}: ` : ''; $('status').textContent = label + 'searching…';
+      const put = (h, n) => { if (i === cur) { const old = hits[sel], first = !set[i].key || sel === 0; hits = h; sel = first ? n : Math.max(0, h.indexOf(old)); stash(); show_(sel) } else { set[i].hits = h; set[i].sel = n; if (several) drawBig() } };
+      const list = await (ahead || ask(e.line, opt)); ahead = null; if (id !== job) return; const nx = order.slice(order.indexOf(i) + 1).find(k => !(set[k].key === key && set[k].hits.length)); if (nx !== undefined) ahead = ask(set[nx].line, opt); // search the next line while this one's photos load
+      const taken = new Set(set.flatMap((q, j) => j !== i && q.hits[q.sel] ? [q.hits[q.sel].mx + ',' + q.hits[q.sel].my] : [])), fresh = h => { const n = h.findIndex(k => !taken.has(k.mx + ',' + k.my)); return Math.max(0, n) };
+      if (list.length) put(list.slice(0, 24), fresh(list)); const done = [];
+      // Look at photos in batches, best shapes first, and stop once the rest can't beat what we have
+      const enough = many ? 6 : 16, most = many ? 30 : 60, batch = many ? 10 : 30;
+      while (done.length < Math.min(most, list.length)) {
+        const next = list.slice(done.length, done.length + batch); await Promise.all(next.map(async h => { try { await inspect(h, id) } catch (x) { h.base ??= h.score * 1.5 + .1; h.clear ??= 0; console.error(x) } traced++; if (id === job) $('status').textContent = label + `tracing the water in photo ${traced}` }));
+        if (id !== job) return; done.push(...next); done.sort((a, b) => cost(a) - cost(b)); if (done.length > enough && list[done.length] && cost(done[enough]) < list[done.length].score * .8 || OFF) break;
+      }
+      if (OFF) for (const h of list) { h.base = h.score; h.clear = 1; if (!done.includes(h)) done.push(h) }
+      set[i].all = done; set[i].key = key; done.sort((a, b) => cost(a) - cost(b)); put(done.slice(0, 24), fresh(done.slice(0, 24)));
+    }
+    $('status').textContent = !hits.length ? 'No river stretch comes close. Try another river length or any rotation.' : (seenAll ? `Compared ${(seenAll / 1e6).toFixed(0)} million river stretches` : 'Ready') + (OFF ? '. Photos are off until an Esri key is added.' : traced ? ` and traced ${traced} photos` : '');
+  } finally { if (ahead) await ahead; free() }
+}
+function resort() { stash(); set.forEach(e => { if (e.all) { const old = e.hits[e.sel]; e.all.sort((a, b) => cost(a) - cost(b)); e.hits = e.all.slice(0, 24); e.sel = e.sel ? Math.max(0, e.hits.indexOf(old)) : 0 } }); ({ line, hits, sel } = set[cur]); show_(sel) }
 function onmsg({ data: m }) {
-  if (m.t === 'ready') { meta = m.i; if (++ready === pool.length) search() }
+  if (m.t === 'ready') { if (m.kind) readyStreams++; else ready++; if (m.kind ? readyStreams === pool.length && show.small : ready === pool.length) search() }
   if (m.t === 'refit') { waiting.get(m.id)?.(m.f); waiting.delete(m.id) }
-  if (m.t === 'hits' && m.id === job && busy) { got.push(m); if (got.length < pool.length) return; busy = false; if (again) { search(); return }
-    const all = got.flatMap(g => g.hits).sort((a, b) => a.score - b.score), list = [];
-    for (const h of all) { if (list.some(k => Math.hypot(k.mx - h.mx, k.my - h.my) < .3 * (k.b - k.a))) continue; list.push(h); if (list.length === 60) break }
-    rank(list, job, got.reduce((s, g) => s + g.seen, 0));
-  }
-}
-async function rank(list, id, seen) { // look at each photo and move rivers that can't be seen down the list
-  let n = 0; hits = list.slice(0, 24); sel = 0; show_(); const first = hits[0];
-  await Promise.all(list.map(async h => { h.cost = h.score * 1.5 + .03; try { await inspect(h, id) } catch (e) { console.error(e) } if (id === job) $('status').textContent = `Tracing the water in the photos, ${++n} of ${list.length}` }));
-  if (id !== job) return; const chosen = hits[sel]; hits = list.sort((a, b) => a.cost - b.cost).slice(0, 24);
-  $('status').textContent = hits.length ? `Compared ${(seen / 1e6).toFixed(0)} million river stretches` + (OFF ? '. Photos are off until an Esri key is added.' : ` and traced ${list.length} photos`) : 'No river stretch comes close. Try another river length or any rotation.'; show_(chosen !== first ? Math.max(0, hits.indexOf(chosen)) : 0);
+  if (m.t === 'hits' && asking?.id === m.id) { asking.got.push(m); if (asking.got.length === pool.length) asking.ok(asking.got) }
 }
 // river coordinates -> screen, laid over the drawing
 function view(h, size, pad, north) {
-  const [a, b, c, d] = bounds(line), th = north ? -h.rot * Math.PI / 180 : 0, C = Math.cos(th), Z = Math.sin(th), ox = (a + c) / 2, oy = -(b + d) / 2;
+  const line = h.ln, [a, b, c, d] = bounds(line), th = north ? -h.rot * Math.PI / 180 : 0, C = Math.cos(th), Z = Math.sin(th), ox = (a + c) / 2, oy = -(b + d) / 2;
   const q = line.map(([x, y]) => [C * (x - ox) - Z * (-y - oy), Z * (x - ox) + C * (-y - oy)]), [e, f, g, i] = bounds(q), s = size * (1 - 2 * pad) / Math.max(g - e, i - f, 1), X = (e + g) / 2, Y = (f + i) / 2;
   const [A, B, tx, ty] = h.T, u = x => x * s, put = (x, y) => { const p = A * x - B * y + tx - ox, r = B * x + A * y + ty - oy; return [size / 2 + (C * p - Z * r - X) * s, size / 2 - (Z * p + C * r - Y) * s] };
   return { put, k: Math.hypot(A, B) * s, line: q.map(([x, y]) => [size / 2 + (x - X) * s, size / 2 - (y - Y) * s]), turn: th * 180 / Math.PI };
@@ -164,22 +214,38 @@ function water(g, w, v, col, min) { // curved through the midpoints, so the bank
 /*PHOTO*/
 const kmf = k => k < 10 ? k.toFixed(1) : Math.round(k).toLocaleString('en'), gap = h => (h.mean * 100).toFixed(h.mean < .01 ? 2 : 1) + '%', nm = h => h.name || 'Unnamed river';
 function select(i) {
-  sel = i; const h = hits[i]; [...$('grid').querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('sat').hidden = $('save').hidden = $('photo').hidden = !h;
+  sel = i; const h = shown(); [...$('grid').querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', !kept && k === i)); [...$('kept').querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-pressed', kept === saved[k])); for (const b of ['sat', 'save', 'photo', 'keep']) $(b).hidden = !h;
+  $('twhole').hidden = $('linesrow').hidden = !(several && set.length > 1); $('which').innerHTML = set.map((_, k) => `<option value="${k}"${k === cur ? ' selected' : ''}>line ${k + 1}</option>`).join('');
   if (!h) { $('name').textContent = $('facts').textContent = '\u00a0'; drawBig(); return }
-  $('name').textContent = nm(h); $('facts').textContent = `${h.country}. ${kmf(h.km)} km of river, about ${Math.round(h.width).toLocaleString('en')} m wide. Average gap ${gap(h)}, turned ${Math.abs(Math.round(h.rot))}°.`;
-  const [a, b, c, d] = bounds(line), span = Math.max(c - a, d - b) / Math.hypot(h.T[0], h.T[1]), z = Math.log2(40075017 * 2.6 / span) , w = h.water; let x0 = 1e99, x1 = -1e99, y0 = 1e99, y1 = -1e99; for (let k = 0; k < w.length; k += 3) { x0 = Math.min(x0, w[k]); x1 = Math.max(x1, w[k]); y0 = Math.min(y0, w[k + 1]); y1 = Math.max(y1, w[k + 1]) }
+  $('keep').setAttribute('aria-pressed', saved.some(k => same(k, h))); $('keep').textContent = saved.some(k => same(k, h)) ? 'Kept' : 'Keep';
+  $('name').textContent = nm(h); $('facts').textContent = `${h.country}. ${kmf(h.km)} km of ${h.stream ? 'stream' : 'river'}, about ${Math.round(h.width).toLocaleString('en')} m wide. Average gap ${gap(h)}, turned ${Math.abs(Math.round(h.rot))}°.`;
+  const [a, b, c, d] = bounds(h.ln), span = Math.max(c - a, d - b) / Math.hypot(h.T[0], h.T[1]), z = Math.log2(40075017 * 2.6 / span), w = h.water; let x0 = 1e99, x1 = -1e99, y0 = 1e99, y1 = -1e99; for (let k = 0; k < w.length; k += 3) { x0 = Math.min(x0, w[k]); x1 = Math.max(x1, w[k]); y0 = Math.min(y0, w[k + 1]); y1 = Math.max(y1, w[k + 1]) }
   const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, lon = mx / 6378137 * 180 / Math.PI, lat = (2 * Math.atan(Math.exp(my / 6378137)) - Math.PI / 2) * 180 / Math.PI;
-  $('sat').href = `https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(5)}%2C${lon.toFixed(5)}&zoom=${Math.max(3, Math.min(18, Math.floor(z)))}&basemap=satellite`;
-  drawBig();
+  $('sat').href = `https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(5)}%2C${lon.toFixed(5)}&zoom=${Math.max(3, Math.min(19, Math.floor(z)))}&basemap=satellite`; drawBig();
+}
+const same = (a, b) => Math.hypot(a.mx - b.mx, a.my - b.my) < 1 && Math.abs(a.rot - b.rot) < 1;
+function card(h, click) {
+  const li = document.createElement('li'), b = document.createElement('button'), p = document.createElement('div'), n = document.createElement('i'), s = document.createElement('small'); p.className = 'pane'; p.append(document.createElement('canvas')); n.textContent = nm(h); s.textContent = `${h.country}, ${kmf(h.km)} km, gap ${gap(h)}`; b.append(p, n, s);
+  b.onclick = () => { click(); const r = $('big').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $('big').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }; li.append(b); return li;
 }
 function show_(k = 0) {
-  $('more').hidden = !hits.length; $('grid').replaceChildren(...hits.map((h, i) => { const li = document.createElement('li'), b = document.createElement('button'), p = document.createElement('div'), n = document.createElement('i'), s = document.createElement('small'); p.className = 'pane'; p.append(document.createElement('canvas')); n.textContent = nm(h); s.textContent = `${h.country}, ${kmf(h.km)} km, gap ${gap(h)}`; b.append(p, n, s); b.onclick = () => { select(i); const r = $('big').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $('big').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }; li.append(b); return li }));
-  select(k); thumbs();
+  $('more').hidden = !hits.length; $('more').textContent = several && set.length > 1 ? `Closest matches for line ${cur + 1}` : 'Closest matches';
+  $('grid').replaceChildren(...hits.map((h, i) => card(h, () => { kept = null; select(i); stash() }))); $('keptbox').hidden = !saved.length; $('kept').replaceChildren(...saved.map(h => card(h, () => { kept = h; select(sel) }))); select(k); thumbs();
 }
-for (const k in show) $(k).onclick = () => { show[k] = !show[k]; $(k).setAttribute('aria-pressed', show[k]); drawBig() };
+$('which').onchange = e => { use(+e.target.value); drawPad(); show_(sel) };
+$('keep').onclick = () => { const h = shown(), i = saved.findIndex(k => same(k, h)); if (i >= 0) { saved.splice(i, 1); if (kept === h) kept = null } else saved.unshift(h); store('kept', saved.slice(0, 40).map(({ more, ...h }) => ({ ...h, ln: h.ln.map(p => p.map(n => +n.toFixed(1))), water: Array.from(h.water, n => +n.toFixed(1)) }))); show_(sel) };
+// A link carries the drawing itself, so whoever opens it gets the same search
+function short(p) { // fewest points that keep the shape
+  const out = [p[0]], go = (a, b) => { let m = 0, k = -1; const [x, y] = p[a], dx = p[b][0] - x, dy = p[b][1] - y, l = dx * dx + dy * dy || 1; for (let i = a + 1; i < b; i++) { const t = Math.max(0, Math.min(1, ((p[i][0] - x) * dx + (p[i][1] - y) * dy) / l)), e = Math.hypot(p[i][0] - x - t * dx, p[i][1] - y - t * dy); if (e > m) { m = e; k = i } } if (m > .8) { go(a, k); go(k, b) } else out.push(p[b]) }; go(0, p.length - 1); return out.map(q => q.map(n => +n.toFixed(1)));
+}
+const pack = () => 'd=' + (several ? 's' : 'o') + lines().map(p => '.' + short(p).flat().map(n => Math.max(0, Math.min(1295, Math.round((n + 24) * 2))).toString(36).padStart(2, '0')).join('')).join('');
+function unpack(t) { const m = /^#?d=([so])((?:\.(?:[0-9a-z]{4}){2,400}){1,24})$/.exec(t); return m && { several: m[1] === 's', l: m[2].split('.').slice(1).map(q => q.match(/.{4}/g).map(k => [parseInt(k.slice(0, 2), 36) / 2 - 24, parseInt(k.slice(2), 36) / 2 - 24])) } }
+$('share').onclick = async () => { const u = location.href.split('#')[0] + '#' + pack(); history.replaceState(null, '', u); try { await navigator.clipboard.writeText(u); $('share').textContent = 'Link copied' } catch (e) { $('share').textContent = 'Link is in the address bar' } setTimeout(() => $('share').textContent = 'Copy link', 2500) };
+addEventListener('hashchange', () => { const u = unpack(location.hash); if (u) { mode(u.several); setAll(u.l) } });
+for (const k in show) $({ clear: 'clear_' }[k] || k).onclick = () => { show[k] = !show[k]; $({ clear: 'clear_' }[k] || k).setAttribute('aria-pressed', show[k]); if (k === 'small') search(); else if (k === 'clear') resort(); else drawBig() };
 $('turn').onchange = $('size').onchange = $('thin').onchange = search;
 $('save').onclick = async () => { // water outline and line as separate shapes
-  const h = hits[sel], v = view(h, 1000, .1, show.tnorth), c = []; for (let i = 0; i < h.water.length; i += 3) c.push([...v.put(h.water[i], h.water[i + 1]), h.water[i + 2] * v.k / 2]);
+  const h = shown(), v = view(h, 1000, .1, show.tnorth), c = []; for (let i = 0; i < h.water.length; i += 3) c.push([...v.put(h.water[i], h.water[i + 1]), h.water[i + 2] * v.k / 2]);
   const L = [], Q = []; c.forEach((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; L.push([p[0] - y / l * p[2], p[1] + x / l * p[2]]); Q.push([p[0] + y / l * p[2], p[1] - x / l * p[2]]) });
   const f = p => p.map(q => q.map(n => n.toFixed(2)).join(' ')).join(' L');
   give(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path id="water" fill="#149bb8" d="M${f([...L, ...Q.reverse()])}Z"/><path id="river-centre" fill="none" stroke="none" d="M${f(c)}"/><path id="your-line" fill="none" stroke="#21130f" stroke-width="3" d="M${f(v.line)}"/></svg>`], { type: 'image/svg+xml' }), 'river-match.svg');
@@ -192,19 +258,21 @@ function redraw() { drawPad(); drawBig(); thumbs() }
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', redraw);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 80) });
 async function start() {
-  try { const s = JSON.parse(localStorage.getItem('line') || 'null'); if (Array.isArray(s) && s.length > 1) line = s } catch (e) { }
-  redraw(); await new Promise(r => setTimeout(r, 50));
+  try { saved = (JSON.parse(localStorage.getItem('kept') || '[]')).filter(h => h.ln && h.T && h.water) } catch (e) { }
+  try { const u = unpack(location.hash) || JSON.parse(localStorage.getItem('lines') || 'null'); if (u?.l?.length && u.l.every(l => l.length > 1)) { mode(!!u.several); set = u.l.map(l => ({ line: l, hits: [], sel: 0 })); cur = 0; ({ line, hits, sel } = set[0]) } } catch (e) { }
+  drawPad(); show_(); await new Promise(r => setTimeout(r, 50));
+  // The river library comes in parts; the small streams follow once the first search is under way
+  const fetchPack = async (name, sizes, say) => {
+    const all = sizes.reduce((a, b) => a + b, 0), u = new Uint8Array(all); let got = 0;
+    await Promise.all(sizes.map(async (n, i) => { let at = sizes.slice(0, i).reduce((a, b) => a + b, 0); const r = await fetch(`rivers/${name}${i}.bin`); if (!r.ok) throw r.status; const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; u.set(value, at); at += value.length; got += value.length; say?.(Math.round(got / 1e6), Math.round(all / 1e6)) } }));
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  };
   try {
-    const el = $('rivers'), text = el.textContent.trim(); el.remove(); let u;
-    if (text) { const t = atob(text); u = new Uint8Array(t.length); for (let i = 0; i < u.length; i++) u[i] = t.charCodeAt(i) }
-    else { // hosted copy: the river library comes in parts
-      const sizes = [/*PARTS*/], all = sizes.reduce((a, b) => a + b, 0); let got = 0; u = new Uint8Array(all);
-      await Promise.all(sizes.map(async (n, i) => { let at = sizes.slice(0, i).reduce((a, b) => a + b, 0); const r = await fetch(`rivers/${/*VER*/''}${i}.bin`); if (!r.ok) throw r.status; const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; u.set(value, at); at += value.length; got += value.length; $('status').textContent = `Loading the world’s rivers, ${Math.round(got / 1e6)} of ${Math.round(all / 1e6)} MB` } }));
-    }
-    const buf = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const buf = await fetchPack(...[/*RIVERS*/], (a, b) => $('status').textContent = `Loading the world’s rivers, ${a} of ${b} MB`); $('status').textContent = 'Preparing the rivers…';
     const src = URL.createObjectURL(new Blob([$('worker').textContent], { type: 'text/javascript' })), c = Math.max(2, Math.min(8, navigator.hardwareConcurrency || 4));
-    pool = Array.from({ length: c }, (_, i) => { const w = new Worker(src); w.onmessage = onmsg; w.onerror = () => $('status').textContent = 'The search could not start in this browser. Reload to try again.'; w.postMessage({ t: 'load', buf, shard: i, shards: c }); return w });
-  } catch (e) { $('status').textContent = 'The river data did not load. Reload to try again.' }
+    pool = Array.from({ length: c }, (_, i) => { const w = new Worker(src); w.onmessage = onmsg; w.onerror = () => $('status').textContent = 'The search could not start in this browser. Reload to try again.'; w.postMessage({ t: 'load', kind: 0, buf, shard: i, shards: c }); return w });
+  } catch (e) { $('status').textContent = 'The river data did not load. Reload to try again.'; return }
+  try { const buf = await fetchPack(...[/*STREAMS*/]); pool.forEach((w, i) => w.postMessage({ t: 'load', kind: 1, buf, shard: i, shards: pool.length })) } catch (e) { $('small').hidden = true }
 }
 start();
 }

@@ -1,7 +1,7 @@
 # reaches with visible water -> compact file for the web page
 import sys,json,pickle,struct,numpy as np,shapely,math
 from numba import njit,prange
-sys.path.insert(0,'.'); from lib import *
+sys.path.insert(0,'/home/user'); from lib import *
 src,outdir,THR,MINR=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4])
 import glob
 names=pickle.load(open(src+'.names','rb')); DS=20.

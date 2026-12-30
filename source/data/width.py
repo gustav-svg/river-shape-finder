@@ -1,5 +1,5 @@
 import sys,glob,numpy as np,pyarrow.parquet as pq,pyarrow as pa,pyarrow.compute as pc,shapely,time
-sys.path.insert(0,'.'); from lib import *
+sys.path.insert(0,'/home/user'); from lib import *
 DS=20.;g_,G_=int(sys.argv[3]),int(sys.argv[4])
 d=np.load(sys.argv[1]);files=sorted(glob.glob(sys.argv[2]));cx,cw,co=d['cx'],d['cw'],d['co']
 cut=np.searchsorted(co,len(cx)*np.arange(G_+1)/G_);cut[0]=0;cut[-1]=len(co)-1;a,b=cut[g_],cut[g_+1];co=co[a:b+1]

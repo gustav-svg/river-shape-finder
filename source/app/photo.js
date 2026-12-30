@@ -9,8 +9,8 @@ function blank(i) { // Esri answers with a flat grey "not yet available" tile wh
 }
 function tile(z, x, y) {
   const k = `${z}/${y}/${x}`; let t = tiles.get(k); if (t) { tiles.delete(k); tiles.set(k, t); return t }
-  t = new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => { tiles.delete(k); ok(null) }; i.src = TILE(k) }).then(async i => {
-    if (!i || z < 3 || !blank(i)) return i; const up = await tile(z - 1, x >> 1, y >> 1); if (!up) return null; // use the next photo out, enlarged
+  t = new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = TILE(k) }).then(async i => {
+    if (i ? !blank(i) : z < 12) { if (!i) tiles.delete(k); return i } if (z < 3) return i; const up = await tile(z - 1, x >> 1, y >> 1); if (!up) { tiles.delete(k); return null } // use the next photo out, enlarged
     const c = document.createElement('canvas'), h = up.width / 2; c.width = c.height = 256; c.getContext('2d').drawImage(up, (x & 1) * h, (y & 1) * h, h, h, 0, 0, 256, 256); return c;
   });
   tiles.set(k, t); if (tiles.size > 1500) tiles.delete(tiles.keys().next().value); return t;

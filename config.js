@@ -1,2 +1,2 @@
 // Paste your free Esri key between the quotes. Limit the key to this website's address first: anyone can read this file.
-window.ESRI_KEY = '';
+window.ESRI_KEY = 'AAPTaAssHNWTX6COwfrYSrvxvwg..TUkjmhwVYxFUGPH0TXVBF6eE45I6s6tErIY7lz5mbjpnT70nxZR3ZJL9UzZmdscde8ELwOJhXdFOVi3PBdHR_O2dkURgL0j78DnMxi-RE7b_Mgn11B_Ci2HcHd1ffF0r_F9XlF1HpTHz_zQ9VMq1k6OH_23XqpaUo4tKpAdlUijTkSZCQet494yGWnAvOjNgUHrSfgzU4mY4u_6ZOLyp50cukRrVo6Sw_2Ray-TsP9Ezjo4EAUeuRdKnddsCAT1_1nvoFHWb';
